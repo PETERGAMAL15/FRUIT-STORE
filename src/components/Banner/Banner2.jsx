@@ -2,11 +2,12 @@ import BannerPng from "../../assets/fruit-plate2.png";
 import { motion } from "framer-motion";
 import { FadeUp } from "../../utility/animation";
 import BTN from "../BTN/BTN";
+import FadeText from "../FadeText/FadeText";
 const Banner2 = () => {
   return (
-    <section className="">
+    <section id="shop">
       <div
-        className="container grid grid-cols-1 
+        className="container grid grid-cols-1
       md:grid-cols-2 space-y-6 py-14 md:py-24">
         {/* Brand info */}
         <BannerInfo />
@@ -20,42 +21,31 @@ function BannerInfo() {
   return (
     <div className="flex flex-col justify-center">
       <div
-        className="text-center md:text-left space-y-4 
+        className="text-center md:text-left space-y-4
   lg:max-w-[400px]">
-        <motion.h1
+        <motion.h2
           variants={FadeUp(0.5)}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
           className="text-3xl lg:text-6xl font-bold uppercase">
           Online Fruit Store
-        </motion.h1>
+        </motion.h2>
 
-        <TextP fadeUP={FadeUp(0.7)}>
+        <FadeText fade={FadeUp(0.7)}>
           Lorem ipsum dolor sit, amet consectetur adipisicing elit. Maiores,
           nobis omnis minus nesciunt consequatur cupiditate sequi reprehenderit.
           Consequuntur itaque voluptates sint quasi nobis, ipsam iusto
           voluptatem necessitatibus eos aliquam. Facere!
-        </TextP>
-        <TextP fadeUP={FadeUp(0.9)}>
+        </FadeText>
+        <FadeText fade={FadeUp(0.9)}>
           Lorem ipsum dolor sit amet consectetur adipisicing elit. Animi vero et
           enim nihil, voluptas cum.
-        </TextP>
+        </FadeText>
         {/* button section */}
         <BTN fade={FadeUp(1.1)}>Download the App</BTN>
       </div>
     </div>
-  );
-}
-function TextP({ fadeUP, children }) {
-  return (
-    <motion.p
-      variants={fadeUP}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true }}>
-      {children}
-    </motion.p>
   );
 }
 

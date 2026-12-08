@@ -7,7 +7,7 @@ import reactRefresh from "eslint-plugin-react-refresh";
 export default [
   { ignores: ["dist"] },
   {
-    files: ["/*.{js,jsx}"],
+    files: ["**/*.{js,jsx}"],
     languageOptions: {
       ecmaVersion: 2020,
       globals: globals.browser,
@@ -36,14 +36,8 @@ export default [
         "warn",
         { allowConstantExport: true },
       ],
-      /* "react/prop-types": [
-        <enabled />,
-        {
-          ignore: <ignore />,
-          customValidators: <customValidator />,
-          skipUndeclared: <skipUndeclared />,
-        },
-      ], */
+      // Components don't declare PropTypes (deprecated in React 19).
+      "react/prop-types": "off",
     },
   },
 ];

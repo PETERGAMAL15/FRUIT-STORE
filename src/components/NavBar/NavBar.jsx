@@ -1,40 +1,18 @@
 import { useState } from "react";
-import { MdMenu, MdOutlineShoppingCart } from "react-icons/md";
+import { MdClose, MdMenu, MdOutlineShoppingCart } from "react-icons/md";
 import ResponsiveMenu from "./ResponsiveMenu";
 import { motion } from "framer-motion";
 import Logo from "../Logo/Logo";
-const NavBarMenu = [
-  {
-    id: 1,
-    tittle: "Home",
-    url: "/",
-  },
-  {
-    id: 2,
-    title: "Products",
-    url: "/products",
-  },
-  {
-    id: 3,
-    title: "About",
-    url: "/about",
-  },
-  {
-    id: 4,
-    title: "Shop",
-    url: "/shop",
-  },
-  {
-    id: 5,
-    title: "Contact",
-    url: "/contact",
-  },
-];
+import ThemeToggle from "../ThemeToggle/ThemeToggle";
+import { NavBarMenu } from "./navLinks";
+
 const NavBar = () => {
   const [isOpen, setIsOpen] = useState(false);
   return (
     <>
-      <nav>
+      <nav
+        className="sticky top-0 z-30 bg-white/80 dark:bg-stone-900/80
+          backdrop-blur-md shadow-sm dark:shadow-black/40 transition-colors duration-300">
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -42,14 +20,18 @@ const NavBar = () => {
           className="container flex justify-between items-center py-4 md:pt-4">
           {/* logo section  */}
           <Logo />
-          {/* menu section  */}
-          <Menu />
-          {/* Mobile Hamburger menu section  */}
-          <Hamburger isOpen={isOpen} setIsOpen={setIsOpen} />
+          <div className="flex items-center gap-4">
+            {/* menu section  */}
+            <Menu />
+            {/* light / dark theme switch (all screen sizes) */}
+            <ThemeToggle />
+            {/* Mobile Hamburger menu section  */}
+            <Hamburger isOpen={isOpen} setIsOpen={setIsOpen} />
+          </div>
         </motion.div>
       </nav>
       {/* Mobile Menu section */}
-      <ResponsiveMenu open={isOpen} />
+      <ResponsiveMenu open={isOpen} onClose={() => setIsOpen(false)} />
     </>
   );
 };
@@ -57,19 +39,24 @@ const NavBar = () => {
 function Menu() {
   return (
     <div className=" hidden md:block">
-      <ul className="flex text-gray-600 gap-6">
+      <ul className="flex items-center text-gray-600 dark:text-stone-300 gap-6">
         {NavBarMenu.map((link) => (
           <li key={link.id} className="text-xl">
             <a
               href={link.url}
-              className=" inline-block py-1 px-3 font-semibold hover:text-primary hover:shadow-[0_3px_0_-1px_#ef4444]">
+              className=" inline-block py-1 px-3 font-semibold hover:text-primary hover:shadow-[0_3px_0_-1px_#ef4444] dark:hover:text-primary-light">
               {link.title}
             </a>
           </li>
         ))}
-        <button className="text-2xl p-2 rounded-full hover:bg-primary hover:text-white duration-200">
-          <MdOutlineShoppingCart />
-        </button>
+        <li>
+          <button
+            type="button"
+            aria-label="Shopping cart"
+            className="text-2xl p-2 rounded-full hover:bg-primary hover:text-white duration-200">
+            <MdOutlineShoppingCart />
+          </button>
+        </li>
       </ul>
     </div>
   );
@@ -77,9 +64,15 @@ function Menu() {
 
 function Hamburger({ isOpen, setIsOpen }) {
   return (
-    <div className=" md:hidden block">
-      <MdMenu className={`text-4xl`} onClick={() => setIsOpen(!isOpen)} />
-    </div>
+    <button
+      type="button"
+      aria-label={isOpen ? "Close menu" : "Open menu"}
+      aria-expanded={isOpen}
+      aria-controls="mobile-menu"
+      onClick={() => setIsOpen(!isOpen)}
+      className="md:hidden block text-4xl">
+      {isOpen ? <MdClose /> : <MdMenu />}
+    </button>
   );
 }
 

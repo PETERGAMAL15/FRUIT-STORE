@@ -1,14 +1,13 @@
 import { IoBagHandleOutline } from "react-icons/io5";
 import HeroPng from "../../assets/fruit-plate.png";
-import LeafPng from "../../assets/Leaf.png";
+import LeafPng from "../../assets/leaf.png";
 import { motion } from "framer-motion";
 import { FadeRight } from "../../utility/animation";
 import BTN from "../BTN/BTN";
 
 const Hero = () => {
-  const x = 2;
   return (
-    <section>
+    <section id="home">
       <div
         className="container grid grid-cols-1 md:grid-cols-2
       min-h-[650px] relative">
@@ -51,13 +50,12 @@ function Info() {
           variants={FadeRight(1.2)}
           initial="hidden"
           animate="visible"
-          className="text-gray-400">
+          className="text-gray-500 dark:text-stone-400">
           Healthy and yummy food for fresh morning breakfast. Eat Daily for good
           health and mind Order now and get 20% off on your first order
         </motion.p>
         {/* button section */}
         <BTN fade={FadeRight(1.5)}>
-          {" "}
           <span>
             <IoBagHandleOutline />
           </span>
@@ -67,7 +65,6 @@ function Info() {
     </div>
   );
 }
-
 
 function HeroImage() {
   return (
@@ -94,9 +91,9 @@ blur-sm opacity-80 rotate-[40deg]">
         animate={{ opacity: 1, y: 0, rotate: 0 }}
         transition={{ duration: 1, delay: 1.5 }}
         src={LeafPng}
-        alt="Leaf"
-        className="w-full 
-  md:max-w-[300px] "
+        alt=""
+        aria-hidden="true"
+        className="w-full md:max-w-[300px]"
       />
     </div>
   );

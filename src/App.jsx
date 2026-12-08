@@ -8,7 +8,8 @@ import Footer from "./components/Footer/Footer";
 const App = () => {
   return (
     <>
-      <main className=" overflow-x-hidden">
+      {/* overflow-x-clip (not hidden) so the sticky navbar keeps working */}
+      <main className="overflow-x-clip">
         <NavBar />
         <Hero />
         <Menus />

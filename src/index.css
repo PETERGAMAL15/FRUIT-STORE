@@ -1,8 +1,28 @@
-@import url("https://fonts.googleapis.com/css2?family=Averia+Serif+Libre:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Kalnia+Glaze:wght@100..700&family=Roboto:wght@400;500;700;900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Averia+Serif+Libre:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&display=swap");
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  html.dark {
+    color-scheme: dark;
+  }
+  /* Smooth scrolling for the nav's #section links, unless the user prefers reduced motion */
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  /* Keep jumped-to sections from hiding under the sticky navbar (~4.5rem tall) */
+  section[id] {
+    scroll-margin-top: 5.5rem;
+  }
+  body {
+    @apply bg-white text-stone-900 transition-colors duration-300
+      dark:bg-stone-900 dark:text-stone-100;
+  }
+}
 
 @layer components {
   .primary-btn {
